@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esseh Jean Pierre AKOKPON — Ingénieur Génie Électrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --navy-light: #16273C;
+    --steel: #3D6B99;
+    --steel-light: #6E96BE;
+    --amber: #E8A33D;
+    --amber-dim: #B97F2C;
+    --cream: #F5F3EE;
+    --graphite: #3A3A3A;
+    --line: rgba(245,243,238,0.14);
+    --line-strong: rgba(245,243,238,0.28);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Archivo', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Archivo Expanded', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Background schematic grid ───────────────────────── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Nav ──────────────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15,28,46,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .nav-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--steel-light);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  @media (max-width: 640px) { .nav-links { display: none; } }
+
+  /* ── Hero ─────────────────────────────────────────────── */
+  .hero {
+    padding: 96px 0 80px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--amber);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    color: var(--cream);
+    line-height: 1.03;
+    margin-bottom: 22px;
+  }
+  .hero h1 span { color: var(--steel-light); }
+  .hero-sub {
+    font-size: 20px;
+    color: var(--steel-light);
+    max-width: 620px;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--cream);
+    opacity: 0.75;
+  }
+  .hero-meta a { color: inherit; text-decoration: none; }
+  .hero-meta span { color: var(--amber); margin-right: 6px; }
+
+  /* ── Section shared ───────────────────────────────────── */
+  section { padding: 88px 0; position: relative; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+  .section-intro {
+    color: var(--steel-light);
+    font-size: 17px;
+    max-width: 640px;
+    margin-bottom: 56px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    width: 100%;
+  }
+
+  /* ── About ────────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-text p {
+    color: #D8D5CC;
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stat-cell {
+    background: var(--navy);
+    padding: 24px 20px;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    color: var(--amber);
+    font-weight: 500;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--steel-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+
+  /* ── Services — schematic node layout ────────────────── */
+  .circuit-rail {
+    position: relative;
+    padding-left: 40px;
+  }
+  .circuit-rail::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(var(--steel), var(--amber-dim), var(--steel));
+    opacity: 0.45;
+  }
+
+  .service-node {
+    position: relative;
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    background: var(--navy-light);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .service-node:hover {
+    border-color: var(--steel);
+    transform: translateX(4px);
+  }
+  .service-node::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    top: 28px;
+    width: 19px; height: 19px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--steel);
+    z-index: 2;
+  }
+  .service-node:hover::before {
+    border-color: var(--amber);
+    box-shadow: 0 0 12px rgba(232,163,61,0.5);
+  }
+
+  .service-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 26px;
+    cursor: pointer;
+    gap: 16px;
+  }
+  .service-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--steel-light);
+    letter-spacing: 0.08em;
+  }
+  .service-name {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--cream);
+    flex: 1;
+    margin-left: 18px;
+  }
+  .service-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--amber);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .service-node.open .service-toggle { transform: rotate(45deg); }
+
+  .service-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .service-node.open .service-body { max-height: 320px; }
+
+  .service-body-inner {
+    padding: 0 26px 26px 26px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 640px) { .service-body-inner { grid-template-columns: 1fr; } }
+
+  .service-desc {
+    color: #C9C6BD;
+    font-size: 15px;
+  }
+  .deliv-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .deliv-list { list-style: none; }
+  .deliv-list li {
+    font-size: 14px;
+    color: var(--steel-light);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 7px;
+  }
+  .deliv-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber-dim);
+  }
+
+  /* ── Tools ────────────────────────────────────────────── */
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tool-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--steel-light);
+    border: 1px solid var(--line-strong);
+    padding: 8px 16px;
+    background: var(--navy-light);
+  }
+
+  /* ── CTA ──────────────────────────────────────────────── */
+  .cta-box {
+    border: 1px solid var(--line-strong);
+    background: var(--navy-light);
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -10%;
+    width: 60%; height: 200%;
+    background: radial-gradient(ellipse, rgba(232,163,61,0.08), transparent 70%);
+  }
+  .cta-box h2 { font-size: 30px; color: var(--cream); margin-bottom: 16px; position: relative; }
+  .cta-box p { color: var(--steel-light); margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: var(--navy);
+    font-weight: 600;
+    padding: 16px 32px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .cta-btn:hover { background: #F4B860; transform: translateY(-2px); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--steel-light);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">JP·AKOKPON / ING-ÉLEC</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#services">Offres</a>
+      <a href="#tools">Outils</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Disponible pour missions — à distance ou sur site</div>
+    <h1>Esseh Jean Pierre<br><span>AKOKPON</span></h1>
+    <p class="hero-sub">Ingénieur en génie électrique &amp; systèmes industriels. J'audite, je conçois et je pilote des projets techniques — de l'efficacité énergétique à l'automatisme industriel.</p>
+    <div class="hero-meta">
+      <span><span>◆</span>Cotonou, Bénin</span>
+      <span><span>◆</span><a href="mailto:jeanpierreakokpon@gmail.com">jeanpierreakokpon@gmail.com</a></span>
+      <span><span>◆</span>+229 0160760135</span>
+      <span><span>◆</span><a href="https://linkedin.com/in/esseh-jean-pierre-akokpon-53394a33b" target="_blank">LinkedIn</a></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label">001 — Profil</div>
+    <h2 class="section-title">Du diagnostic à la mise en œuvre</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Je suis ingénieur en génie électrique et systèmes industriels, actuellement Directeur Technique Senior chez Biwatis, où je pilote des projets combinant audit énergétique, IoT et automatisme.</p>
+        <p>Mon approche est pragmatique : comprendre une installation, en mesurer les pertes ou ses points faibles, puis concevoir une solution technique fiable, documentée et durable. Je travaille aussi bien sur le terrain qu'à distance, avec un suivi rigoureux de chaque mission.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-cell"><div class="stat-num">06</div><div class="stat-label">Offres de service</div></div>
+        <div class="stat-cell"><div class="stat-num">IEC</div><div class="stat-label">Normes appliquées</div></div>
+        <div class="stat-cell"><div class="stat-num">HT/BT</div><div class="stat-label">Réseaux maîtrisés</div></div>
+        <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-label">Remote possible</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-label">002 — Prestations</div>
+    <h2 class="section-title">Mes offres de service</h2>
+    <p class="section-intro">Six domaines d'intervention, du diagnostic énergétique à la gestion de projet technique. Cliquez sur une offre pour voir le détail des livrables.</p>
+
+    <div class="circuit-rail" id="rail">
+
+      <div class="service-node open">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°1</span>
+          <span class="service-name">Audit énergétique &amp; efficacité énergétique</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Diagnostic complet de vos installations électriques et énergétiques pour identifier les pertes, optimiser la consommation et réduire vos coûts d'exploitation.</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Rapport d'audit énergétique détaillé</li>
+                <li>Cartographie thermique &amp; des consommations</li>
+                <li>Plan d'actions chiffré</li>
+                <li>Conformité IEC / IEEE</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-node">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°2</span>
+          <span class="service-name">Automatisme &amp; contrôle industriel</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Conception, programmation et dépannage de systèmes automatisés : supervision SCADA, réseaux industriels et régulation PID.</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Schémas et architecture d'automatisme</li>
+                <li>Programmation TIA Portal</li>
+                <li>Tests &amp; mise en service</li>
+                <li>Documentation technique</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-node">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°3</span>
+          <span class="service-name">Électricité industrielle &amp; bâtiment</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Étude, dimensionnement et conception de réseaux électriques HT/BT, sélectivité des protections et conformité normative.</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Schémas électriques unifilaires</li>
+                <li>Notes de calcul de dimensionnement</li>
+                <li>Plans de sélectivité</li>
+                <li>Vérification de conformité</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-node">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°4</span>
+          <span class="service-name">Conception technique &amp; CAO</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Réalisation de plans techniques, schémas et modélisations pour vos projets mécaniques et électriques (BricsCAD, SolidWorks).</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Plans 2D/3D BricsCAD ou SolidWorks</li>
+                <li>Modélisation de structures</li>
+                <li>Simulations Factory I/O / MATLAB</li>
+                <li>Fichiers sources livrés</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-node">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°5</span>
+          <span class="service-name">Maintenance &amp; fiabilité industrielle</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Diagnostic de pannes, plans de maintenance préventive et analyses de fiabilité pour réduire vos temps d'arrêt.</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Diagnostic de pannes électriques</li>
+                <li>Analyse AMDEC / FMEA</li>
+                <li>Calcul MTBF / MTTR</li>
+                <li>Plan de maintenance préventive</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-node">
+        <div class="service-head" onclick="toggleNode(this)">
+          <span class="service-id">N°6</span>
+          <span class="service-name">Gestion de projet technique</span>
+          <span class="service-toggle">+</span>
+        </div>
+        <div class="service-body">
+          <div class="service-body-inner">
+            <p class="service-desc">Pilotage et structuration de vos projets industriels, du cahier des charges à la livraison, avec suivi rigoureux.</p>
+            <div>
+              <div class="deliv-label">Livrables</div>
+              <ul class="deliv-list">
+                <li>Planning &amp; Gantt (GanttPRO)</li>
+                <li>Tableaux de suivi (Notion)</li>
+                <li>Reporting d'avancement</li>
+                <li>Coordination d'équipe</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="section-label">003 — Boîte à outils</div>
+    <h2 class="section-title">Outils &amp; normes</h2>
+    <div class="tool-tags">
+      <span class="tool-tag">TIA Portal</span>
+      <span class="tool-tag">SolidWorks</span>
+      <span class="tool-tag">Factory I/O</span>
+      <span class="tool-tag">MATLAB</span>
+      <span class="tool-tag">BricsCAD</span>
+      <span class="tool-tag">GanttPRO</span>
+      <span class="tool-tag">Notion</span>
+      <span class="tool-tag">Normes IEC</span>
+      <span class="tool-tag">Normes IEEE</span>
+      <span class="tool-tag">SCADA</span>
+      <span class="tool-tag">Modbus / Profinet</span>
+      <span class="tool-tag">AMDEC / FMEA</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Un projet technique en tête ?</h2>
+      <p>Premier échange de cadrage gratuit. Missions ponctuelles ou long terme, à distance ou sur site.</p>
+      <a class="cta-btn" href="mailto:jeanpierreakokpon@gmail.com">Écrire un message →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ESSEH JEAN PIERRE AKOKPON</span>
+    <span>COTONOU, BÉNIN</span>
+  </div>
+</footer>
+
+<script>
+  function toggleNode(headEl) {
+    const node = headEl.closest('.service-node');
+    const isOpen = node.classList.contains('open');
+    document.querySelectorAll('.service-node').forEach(n => {
+      n.classList.remove('open');
+      n.querySelector('.service-toggle').textContent = '+';
+    });
+    if (!isOpen) {
+      node.classList.add('open');
+      node.querySelector('.service-toggle').textContent = '+';
+    }
+  }
+</script>
+
+</body>
+</html>
